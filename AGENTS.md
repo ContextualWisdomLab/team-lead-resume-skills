@@ -8,3 +8,9 @@
 - 계산기는 Python 3.10+ 표준 라이브러리만 사용한다. `python3 -m unittest discover -s tests -v`로 전체 테스트를 실행한다.
 - 개인 스킬을 저장할 때는 해당 환경의 skill-creator 절차를 따른다. 개인 스킬 체크아웃에서 먼저 작성·검증하고 완성본을 이 저장소에 반영한다.
 - 강제 push, 비밀정보 추가, 보호 설정 우회는 하지 않는다. 사용자 요청 범위의 일반 커밋·push는 수행한다.
+
+## GitHub CLI check polling
+
+- Do not run `gh run watch` or `gh pr checks --watch` concurrently across agents, shells, or repositories. If a long-running watcher is necessary, serialize it: only one active watcher for the shared GitHub account.
+- Prefer spaced one-shot `gh pr checks` or `gh run view` calls. Coordinate polling ownership, avoid tight retry loops, and never report an in-progress check as passed.
+- Concurrent watcher traffic can trigger GitHub HTTP 403/secondary rate limits. Stop duplicate watchers, respect `Retry-After` or rate-limit reset and back off before retrying; distinguish rate limiting from authorization failure. Do not log out, rotate credentials, or re-authenticate merely because a poll returned 403.
